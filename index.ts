@@ -34,6 +34,12 @@ function validateOrder(order: Order): string | null {
 }
 
 function printOrder(order: Order): void {
+  const validationError = validateOrder(order);
+  if (validationError !== null) {
+    console.log(`Ошибка заказа «${order.productName}»: ${validationError}`);
+    return;
+  }
+
   const { subtotal, deliveryCost, urgencyFee, total } = calculateOrder(order);
 
   console.log(
@@ -58,5 +64,23 @@ const shirtOrder: Order = {
   isUrgent: true,
 };
 
+const badgeOrder: Order = {
+  productName: "Значок",
+  unitPrice: 150,
+  quantity: 0,
+  deliveryMethod: "pickup",
+  isUrgent: false,
+};
+
+const posterOrder: Order = {
+  productName: "Плакат",
+  unitPrice: -100,
+  quantity: 1,
+  deliveryMethod: "courier",
+  isUrgent: false,
+};
+
 printOrder(stickerOrder);
 printOrder(shirtOrder);
+printOrder(badgeOrder);
+printOrder(posterOrder);
