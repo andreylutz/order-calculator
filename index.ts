@@ -48,39 +48,37 @@ function printOrder(order: Order): void {
   );
 }
 
-const stickerOrder: Order = {
-  productName: "Набор стикеров",
-  unitPrice: 250,
-  quantity: 4,
-  deliveryMethod: "pickup",
-  isUrgent: false,
-};
+const sampleOrders: Order[] = [
+  {
+    productName: "Набор стикеров",
+    unitPrice: 250,
+    quantity: 4,
+    deliveryMethod: "pickup",
+    isUrgent: false,
+  },
+  {
+    productName: "Футболка",
+    unitPrice: 1200,
+    quantity: 2,
+    deliveryMethod: "courier",
+    isUrgent: true,
+  },
+  {
+    productName: "Значок",
+    unitPrice: 150,
+    quantity: 0,
+    deliveryMethod: "pickup",
+    isUrgent: false,
+  },
+  {
+    productName: "Плакат",
+    unitPrice: -100,
+    quantity: 1,
+    deliveryMethod: "courier",
+    isUrgent: false,
+  },
+];
 
-const shirtOrder: Order = {
-  productName: "Футболка",
-  unitPrice: 1200,
-  quantity: 2,
-  deliveryMethod: "courier",
-  isUrgent: true,
-};
-
-const badgeOrder: Order = {
-  productName: "Значок",
-  unitPrice: 150,
-  quantity: 0,
-  deliveryMethod: "pickup",
-  isUrgent: false,
-};
-
-const posterOrder: Order = {
-  productName: "Плакат",
-  unitPrice: -100,
-  quantity: 1,
-  deliveryMethod: "courier",
-  isUrgent: false,
-};
-
-printOrder(stickerOrder);
-printOrder(shirtOrder);
-printOrder(badgeOrder);
-printOrder(posterOrder);
+for (const order of sampleOrders) {
+  printOrder(order);
+}
